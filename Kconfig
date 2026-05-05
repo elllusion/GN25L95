@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config GN25L95
+	tristate "GN25L95 Laser Driver / CDR Transceiver Module"
+	depends on I2C
+	help
+	  This driver provides a character device interface for the GN25L95
+	  Laser Driver / CDR Transceiver chip. It enables I2C communication
+	  for SFP/SFP+ transceiver module management, including:
+
+	  - EEPROM read/write operations (256 bytes per device)
+	  - Single byte read/write with verification
+	  - PRBS pattern configuration
+	  - EEPROM write protection control
+	  - Read-only register protection
+
+	  The driver creates a character device at /dev/bob_dev (major 111).
+
+	  To compile this driver as a module, choose M here: the module
+	  will be called gn25l95.
+
+config GN25L95_DEBUG
+	bool "GN25L95 debug messages"
+	depends on GN25L95
+	help
+	  Enable debug messages for the GN25L95 driver.
+	  This is useful for troubleshooting I2C communication issues.
+
+config GN25L95_I2C_BUS
+	int "GN25L95 I2C bus number"
+	depends on GN25L95
+	range 0 15
+	default 0
+	help
+	  Specify the I2C bus number where the GN25L95 device is connected.
+	  Default is 0.
